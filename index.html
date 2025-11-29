@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protocolo de Apertura – Musicala</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <main class="app-container">
+
+        <!-- LOGO MUSICALA -->
+        <header class="app-header">
+            <img src="logo.png" alt="Logo Musicala" class="logo-musicala" />
+
+            <h1>Protocolo de Apertura – Sede Musicala</h1>
+            <p class="subtitle">
+                Checklist interactiva para revisar cada paso antes de abrir la puerta de la sede.
+            </p>
+        </header>
+
+        <!-- PROGRESO -->
+        <section class="progress-card">
+            <div class="progress-header">
+                <span>Progreso del día</span>
+                <span id="progress-text">0 de 13 pasos completados</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progress-bar-fill"></div>
+            </div>
+        </section>
+
+        <!-- CHECKLIST -->
+        <section class="checklist-card">
+            <h2>Antes de abrir la puerta</h2>
+
+            <p class="section-description">
+                Sigue estos pasos en orden para dejar la sede lista, ambientada y organizada.
+            </p>
+
+            <ul class="checklist">
+
+                <!-- 1 -->
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="step-1" />
+                        Antes de abrir la puerta, comenzar siempre por recepción:
+                        revisar si hay desórdenes o cosas que no estén en su lugar
+                        (objetos fuera de sitio, basura visible, cosas tiradas, etc.).
+                    </label>
+                </li>
+
+                <!-- 2 -->
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="step-2" />
+                        Poner agua y aceite al difusor de recepción para que empiece
+                        a oler rico y encenderlo, junto con las demás extensiones
+                        necesarias.
+                    </label>
+                </li>
+
+                <!-- 3 -->
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="step-3" />
+                        Revisar que la cámara y los micrófonos estén cargados o
+                        conectados a cargar por si se requiere grabar.
+                    </label>
+                </li>
+
+                <!-- 4 -->
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="step-4" />
+                        Revisar lo mismo para los parlantes y tablets: verificar
+                        batería suficiente o dejarlos cargando.
+                    </label>
+                </li>
+
+                <!-- 5 -->
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="step-5" />
+                        Prender el computador de recepción para dejarlo listo.
+                    </label>
+                </li>
+
+                <!-- 6 -->
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="step-6" />
+                        Prender las luces de recepción para dejar iluminado el
+                        espacio principal.
+                    </label>
+                </li>
+
+                <!-- 7 -->
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="step-7" />
+                        Prender las luces de pasillo solo en caso de que haya
+                        clases temprano. Recordar: se prenden únicamente cuando
+                        hay clases.
+                    </label>
+                </li>
+
+                <!-- 8 -->
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="step-8" />
+                        Prender el Chromecast para tener lista la pantalla o
+                        proyección.
+                    </label>
+                </li>
+
+                <!-- 9 -->
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="step-9" />
+                        Poner música acorde al día (una playlist suave para
+                        empezar la jornada está bien).
+                    </label>
+                </li>
+
+                <!-- 10 -->
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="step-10" />
+                        Dejar como protector de pantalla fotos variadas de Musicala.
+                    </label>
+                </li>
+
+                <!-- 11 -->
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="step-11" />
+                        Cuando todo lo anterior esté listo, abrir la puerta
+                        principal para recibir a estudiantes y familias.
+                    </label>
+                </li>
+
+                <!-- 12 -->
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="step-12" />
+                        Prender todos los difusores de la sede, especialmente los
+                        de los baños.
+                    </label>
+                </li>
+
+                <!-- 13 -->
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="step-13" />
+                        Revisar desórdenes generales usando las cámaras de todos
+                        los espacios y salones (o presencialmente si aplica).
+                    </label>
+                </li>
+            </ul>
+
+            <!-- BOTONES -->
+            <div class="actions">
+                <button id="mark-all">Marcar todo como hecho</button>
+
+                <button id="reset-checklist" class="secondary">
+                    Reiniciar checklist
+                </button>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <small>Musicala · Protocolo de apertura – Uso interno</small>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
