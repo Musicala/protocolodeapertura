@@ -1,226 +1,570 @@
-/* ------------------------- */
-/* RESET & BASE */
-/* ------------------------- */
+/* -------------------------------------------------- */
+/* VARIABLES & COLOR PALETTE MUSICALA                 */
+/* -------------------------------------------------- */
+:root {
+    --primary-blue: #0c41c4;
+    --primary-purple: #680dbf;
+    --primary-magenta: #ce0071;
+    --gradient-brand: linear-gradient(135deg, #0c41c4 0%, #680dbf 50%, #ce0071 100%);
+    --gradient-card: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+    
+    --bg-page: #f5f7fc;
+    --text-main: #181d27;
+    --text-muted: #535862;
+    --text-light: #717680;
+    
+    --card-bg: #ffffff;
+    --card-border: #e9ebf2;
+    --item-bg: #ffffff;
+    --item-border: #eaecf0;
+    --item-hover-bg: #f8faff;
+    --item-active-bg: #f0f4ff;
+    
+    --completed-bg: #f4f6fd;
+    --completed-border: #d4e0ff;
+    --completed-text: #475467;
 
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+
+    --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.05);
+    --shadow-md: 0 8px 24px rgba(12, 65, 196, 0.08);
+    --shadow-lg: 0 20px 48px rgba(12, 65, 196, 0.12);
+}
+
+/* -------------------------------------------------- */
+/* RESET & GENERAL SETTINGS                           */
+/* -------------------------------------------------- */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: linear-gradient(135deg, #f4f6ff, #fdf2ff);
-    color: #222;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-page);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(12, 65, 196, 0.07) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(206, 0, 113, 0.06) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text-main);
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    padding: 16px;
+    padding: 24px 16px 40px;
+    line-height: 1.5;
 }
 
-/* ------------------------- */
-/* APP CONTAINER */
-/* ------------------------- */
-
+/* -------------------------------------------------- */
+/* CONTAINER                                          */
+/* -------------------------------------------------- */
 .app-container {
     width: 100%;
-    max-width: 900px;
-    background: #ffffff;
-    border-radius: 18px;
-    box-shadow: 0 18px 40px rgba(12, 65, 196, 0.12);
-    padding: 24px 20px 20px;
+    max-width: 780px;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--card-border);
+    padding: 36px 32px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
 }
 
-/* ------------------------- */
-/* HEADER */
-/* ------------------------- */
+/* -------------------------------------------------- */
+/* HEADER                                             */
+/* -------------------------------------------------- */
+.app-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-wrapper {
+    padding: 6px 14px;
+    background: #ffffff;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(12, 65, 196, 0.06);
+    margin-bottom: 12px;
+    border: 1px solid #f0f2f8;
+}
 
 .logo-musicala {
-    width: 140px;
+    width: 130px;
+    height: auto;
     display: block;
-    margin: 0 auto 14px;
     user-select: none;
 }
 
-.app-header h1 {
-    font-size: 1.6rem;
+.badge-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-blue);
+    background: #edf2ff;
+    padding: 4px 12px;
+    border-radius: 999px;
     margin-bottom: 8px;
-    color: #0c41c4; /* Azul Mozart */
-    text-align: center;
+}
+
+.app-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
 }
 
 .subtitle {
     font-size: 0.95rem;
-    color: #555;
-    text-align: center;
+    color: var(--text-muted);
+    max-width: 580px;
+    line-height: 1.5;
 }
 
-/* ------------------------- */
-/* PROGRESS SECTION */
-/* ------------------------- */
-
+/* -------------------------------------------------- */
+/* PROGRESS CARD                                      */
+/* -------------------------------------------------- */
 .progress-card {
-    margin-top: 18px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: #f3f4ff;
-    border: 1px solid rgba(12, 65, 196, 0.1);
+    background: linear-gradient(135deg, #f7f9ff 0%, #fdf8ff 100%);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    border: 1px solid #e2e7fb;
+    box-shadow: var(--shadow-sm);
 }
 
 .progress-header {
     display: flex;
     justify-content: space-between;
-    font-size: 0.9rem;
-    margin-bottom: 8px;
-    color: #333;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.progress-status-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pulse-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(12, 65, 196, 0.2);
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 3px rgba(12, 65, 196, 0.2);
+    }
+    50% {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 6px rgba(12, 65, 196, 0.08);
+    }
+}
+
+.progress-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.progress-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.percent-badge {
+    background: #ffffff;
+    color: var(--primary-blue);
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid #dbe2ff;
+    font-size: 0.8rem;
 }
 
 .progress-bar {
     width: 100%;
-    height: 8px;
+    height: 10px;
     border-radius: 999px;
-    background: #e0e3ff;
+    background: #e8ecfa;
     overflow: hidden;
 }
 
 #progress-bar-fill {
     width: 0%;
     height: 100%;
-    background: linear-gradient(90deg, #0c41c4, #680dbf, #ce0071);
-    transition: width 0.2s ease-out;
+    background: var(--gradient-brand);
+    border-radius: 999px;
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ------------------------- */
-/* CHECKLIST CARD */
-/* ------------------------- */
+/* Banner de completado */
+.completion-banner {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: #ecfdf3;
+    border: 1px solid #b7ebd1;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideDown 0.3s ease-out;
+}
 
+.completion-banner.hidden {
+    display: none;
+}
+
+.celebration-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.completion-banner strong {
+    display: block;
+    color: #027a48;
+    font-size: 0.95rem;
+}
+
+.completion-banner p {
+    color: #05603a;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* -------------------------------------------------- */
+/* CHECKLIST SECTION                                  */
+/* -------------------------------------------------- */
 .checklist-card {
-    margin-top: 20px;
-    padding: 18px 16px 16px;
-    border-radius: 16px;
-    background: #ffffff;
-    border: 1px solid #ececec;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.checklist-card h2 {
-    font-size: 1.2rem;
-    margin-bottom: 4px;
+.checklist-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.01em;
 }
 
 .section-description {
-    font-size: 0.9rem;
-    color: #666;
-    margin-bottom: 12px;
+    font-size: 0.88rem;
+    color: var(--text-light);
+    margin-top: 2px;
 }
-
-/* ------------------------- */
-/* CHECKLIST LIST */
-/* ------------------------- */
 
 .checklist {
     list-style: none;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 10px;
 }
 
-.checklist li {
-    padding: 10px 10px;
-    border-radius: 10px;
-    background: #fafbff;
-    border: 1px solid #eceeff;
-    transition: background 0.15s ease, transform 0.1s ease;
+.checklist-item {
+    border-radius: var(--radius-md);
+    background: var(--item-bg);
+    border: 1.5px solid var(--item-border);
+    transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
 }
 
-.checklist li.completed {
-    background: #edf8ff;
-    border-color: rgba(12, 65, 196, 0.3);
-}
-
-.checklist li:hover {
-    transform: translateY(-1px);
-}
-
-.checklist label {
-    font-size: 0.9rem;
-    line-height: 1.4;
+.checklist-item label {
+    padding: 15px 16px;
     display: flex;
     align-items: flex-start;
-}
-
-.checklist input[type="checkbox"] {
-    margin-right: 8px;
-    transform: scale(1.1);
-    accent-color: #0c41c4;
+    gap: 14px;
     cursor: pointer;
+    user-select: none;
+    width: 100%;
 }
 
-/* ------------------------- */
-/* ACTION BUTTONS */
-/* ------------------------- */
+.checklist-item:hover {
+    border-color: #c7d4fc;
+    background: var(--item-hover-bg);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(12, 65, 196, 0.06);
+}
 
+.checklist-item:active {
+    transform: scale(0.995);
+}
+
+/* Ocultar input nativo pero mantener accesibilidad */
+.checklist-item input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* CHECKBOX PERSONALIZADO */
+.custom-checkbox {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 8px;
+    border: 2px solid #cfd5e3;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    margin-top: 1px;
+}
+
+.check-icon {
+    width: 16px;
+    height: 16px;
+    stroke: #ffffff;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.checklist-item input[type="checkbox"]:focus-visible + .custom-checkbox {
+    outline: 3px solid rgba(12, 65, 196, 0.35);
+    border-color: var(--primary-blue);
+}
+
+/* ESTADO CHECKED */
+.checklist-item input[type="checkbox"]:checked + .custom-checkbox {
+    background: var(--gradient-brand);
+    border-color: transparent;
+}
+
+.checklist-item input[type="checkbox"]:checked + .custom-checkbox .check-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* NÚMERO DE PASO */
+.step-num {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    background: #eef2ff;
+    padding: 3px 8px;
+    border-radius: 8px;
+    min-width: 28px;
+    text-align: center;
+    margin-top: 1px;
+    transition: all 0.2s ease;
+}
+
+/* TEXTO DEL PASO */
+.step-text {
+    font-size: 0.93rem;
+    color: var(--text-main);
+    line-height: 1.48;
+    flex: 1;
+    transition: color 0.2s ease;
+}
+
+.step-text strong {
+    color: #101828;
+    font-weight: 600;
+}
+
+.step-text em {
+    color: #667085;
+    font-size: 0.88rem;
+    font-style: normal;
+}
+
+/* ELEMENTO COMPLETADO */
+.checklist-item.completed {
+    background: var(--completed-bg);
+    border-color: var(--completed-border);
+}
+
+.checklist-item.completed .step-num {
+    background: #e0e6f5;
+    color: var(--text-light);
+}
+
+.checklist-item.completed .step-text {
+    color: var(--completed-text);
+    text-decoration: line-through;
+    text-decoration-color: #98a2b3;
+}
+
+/* -------------------------------------------------- */
+/* ACTIONS                                            */
+/* -------------------------------------------------- */
 .actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 16px;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--item-border);
 }
 
-button {
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     border: none;
     border-radius: 999px;
-    padding: 8px 16px;
-    font-size: 0.9rem;
+    padding: 11px 20px;
+    font-size: 0.92rem;
+    font-family: inherit;
+    font-weight: 600;
     cursor: pointer;
-    font-weight: 500;
-    transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s;
+    transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+    touch-action: manipulation;
 }
 
-/* Botón principal */
-#mark-all {
-    background: linear-gradient(135deg, #0c41c4, #680dbf);
+.btn-icon {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.btn-primary {
+    background: var(--gradient-brand);
     color: #ffffff;
-    box-shadow: 0 6px 18px rgba(12, 65, 196, 0.35);
+    box-shadow: 0 4px 14px rgba(12, 65, 196, 0.28);
 }
 
-#mark-all:hover {
+.btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(12, 65, 196, 0.4);
     transform: translateY(-1px);
-    box-shadow: 0 8px 22px rgba(12, 65, 196, 0.45);
 }
 
-/* Botón secundario */
-.secondary {
-    background: #f4f4f8;
-    color: #333;
-    border: 1px solid #ddd;
+.btn-primary:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(12, 65, 196, 0.25);
 }
 
-.secondary:hover {
-    background: #ededf5;
+.btn-secondary {
+    background: #ffffff;
+    color: var(--text-muted);
+    border: 1.5px solid var(--item-border);
 }
 
-/* ------------------------- */
-/* FOOTER */
-/* ------------------------- */
+.btn-secondary:hover {
+    background: #f8f9fc;
+    color: var(--text-main);
+    border-color: #d0d5dd;
+}
 
+.btn-secondary:active {
+    transform: translateY(1px);
+}
+
+/* -------------------------------------------------- */
+/* FOOTER                                             */
+/* -------------------------------------------------- */
 .app-footer {
-    margin-top: 18px;
-    text-align: right;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     font-size: 0.8rem;
-    color: #888;
+    color: var(--text-light);
+    margin-top: 4px;
 }
 
-/* ------------------------- */
-/* RESPONSIVE */
-/* ------------------------- */
+.bullet {
+    font-size: 0.6rem;
+    color: #cbd5e1;
+}
 
-@media (max-width: 600px) {
+/* -------------------------------------------------- */
+/* RESPONSIVE DESIGN (MOBILE & TABLET)                */
+/* -------------------------------------------------- */
+@media (max-width: 640px) {
+    body {
+        padding: 10px 8px 30px;
+    }
+
     .app-container {
-        padding: 18px 14px 14px;
+        padding: 22px 14px 18px;
+        border-radius: 20px;
+        gap: 16px;
     }
 
     .app-header h1 {
-        font-size: 1.3rem;
+        font-size: 1.45rem;
+    }
+
+    .subtitle {
+        font-size: 0.86rem;
+    }
+
+    .logo-musicala {
+        width: 115px;
+    }
+
+    .progress-card {
+        padding: 14px 14px;
+    }
+
+    .checklist-item label {
+        padding: 13px 12px;
+        gap: 10px;
+    }
+
+    .step-text {
+        font-size: 0.88rem;
+        line-height: 1.42;
+    }
+
+    .step-num {
+        font-size: 0.72rem;
+        padding: 2px 6px;
+    }
+
+    .actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 13px 18px;
+        font-size: 0.95rem;
     }
 }

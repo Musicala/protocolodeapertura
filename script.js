@@ -1,95 +1,93 @@
-// Clave para guardar el estado en el navegador
-const STORAGE_KEY = "musicala_protocolo_apertura_v1";
+// Control de interacción para el Protocolo de Apertura - Musicala
+// Sin almacenamiento / historial: cada apertura o recarga inicia limpia.
 
 document.addEventListener("DOMContentLoaded", () => {
     const checkboxes = Array.from(
         document.querySelectorAll('.checklist input[type="checkbox"]')
     );
     const progressText = document.getElementById("progress-text");
+    const progressPercent = document.getElementById("progress-percent");
     const progressBarFill = document.getElementById("progress-bar-fill");
+    const progressBar = document.querySelector(".progress-bar");
+    const completionBanner = document.getElementById("completion-banner");
     const markAllBtn = document.getElementById("mark-all");
     const resetBtn = document.getElementById("reset-checklist");
 
-    // Cargar estado guardado (si existe)
-    const savedState = loadState();
-    if (savedState) {
-        checkboxes.forEach((cb) => {
-            const id = cb.getAttribute("data-id");
-            if (savedState[id]) {
-                cb.checked = true;
-                toggleCompletedClass(cb, true);
-            }
-        });
+    // Limpiar cualquier residuo de versiones anteriores en el navegador
+    try {
+        localStorage.removeItem("musicala_protocolo_apertura_v1");
+    } catch (e) {
+        // En caso de modo incógnito restrictivo
     }
 
-    // Actualizar progreso inicial
+    // Inicializar progreso dinámicamente con la cantidad real de pasos
     updateProgress();
 
-    // Escuchar cambios en los checkboxes
+    // Eventos en cada checkbox
     checkboxes.forEach((cb) => {
         cb.addEventListener("change", () => {
-            toggleCompletedClass(cb, cb.checked);
-            saveState(checkboxes);
+            toggleItemState(cb, cb.checked);
             updateProgress();
         });
     });
 
-    // Botón: marcar todo como hecho
+    // Botón: Marcar todo como hecho
     markAllBtn.addEventListener("click", () => {
         checkboxes.forEach((cb) => {
             cb.checked = true;
-            toggleCompletedClass(cb, true);
+            toggleItemState(cb, true);
         });
-        saveState(checkboxes);
         updateProgress();
     });
 
-    // Botón: reiniciar checklist
+    // Botón: Reiniciar checklist
     resetBtn.addEventListener("click", () => {
         checkboxes.forEach((cb) => {
             cb.checked = false;
-            toggleCompletedClass(cb, false);
+            toggleItemState(cb, false);
         });
-        saveState(checkboxes);
         updateProgress();
     });
+
+    function toggleItemState(checkbox, isChecked) {
+        const item = checkbox.closest(".checklist-item");
+        if (!item) return;
+
+        if (isChecked) {
+            item.classList.add("completed");
+        } else {
+            item.classList.remove("completed");
+        }
+    }
 
     function updateProgress() {
         const total = checkboxes.length;
         const done = checkboxes.filter((cb) => cb.checked).length;
         const percent = total === 0 ? 0 : Math.round((done / total) * 100);
 
-        progressText.textContent = `${done} de ${total} pasos completados`;
-        progressBarFill.style.width = `${percent}%`;
-    }
-
-    function toggleCompletedClass(checkbox, checked) {
-        const li = checkbox.closest("li");
-        if (!li) return;
-        if (checked) {
-            li.classList.add("completed");
-        } else {
-            li.classList.remove("completed");
+        if (progressText) {
+            progressText.textContent = `${done} de ${total} pasos`;
         }
-    }
 
-    function saveState(checkboxes) {
-        const state = {};
-        checkboxes.forEach((cb) => {
-            const id = cb.getAttribute("data-id");
-            state[id] = cb.checked;
-        });
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+        if (progressPercent) {
+            progressPercent.textContent = `${percent}%`;
+        }
 
-    function loadState() {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return null;
-        try {
-            return JSON.parse(raw);
-        } catch (e) {
-            console.error("Error al leer estado guardado:", e);
-            return null;
+        if (progressBarFill) {
+            progressBarFill.style.width = `${percent}%`;
+        }
+
+        if (progressBar) {
+            progressBar.setAttribute("aria-valuenow", percent);
+        }
+
+        // Mostrar felicitación cuando esté al 100%
+        if (completionBanner) {
+            if (done === total && total > 0) {
+                completionBanner.classList.remove("hidden");
+            } else {
+                completionBanner.classList.add("hidden");
+            }
         }
     }
 });
